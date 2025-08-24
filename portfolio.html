@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adeline's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f3f4f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .avatar-card {
+      margin-top: 40px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 8px 8px 16px #bebebe,
+                  -8px -8px 16px #ffffff;
+      overflow: hidden;
+    }
+    .avatar-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 3rem;
+      margin: 20px 0 10px;
+      color: #333;
+    }
+    p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      max-width: 600px;
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      padding: 0 20px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 4px 4px 8px #c9c9c9,
+                  -4px -4px 8px #ffffff;
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="avatar-card">
+    <img src="https://i.pinimg.com/736x/0b/3d/f5/0b3df577ac9a75d3aa0aa7b2f140ce53.jpg" alt="Profile">
+  </div>
+  <h1>Adeline</h1>
+  <p>
+    Hi, I'm Adeline 🌸 A bibliophile who loves exploring new stories and worlds through books. 
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur vel dolor sit amet lacus finibus pharetra.
+  </p>
+  <button onclick="showHearts()">Click Me</button>
+
+  <script>
+    function showHearts() {
+      const colors = ["#ff4d6d", "#ff85a1", "#d291bc", "#ffb3c6", "#c774e8"];
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 4000);
+      }
+    }
+  </script>
+</body>
+</html>
